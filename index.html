@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediCare Clinic - Your Health Matters</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'sans': ['Inter', 'sans-serif']
+          },
+          colors: {
+            'primary': '#10B981', // Emerald Green
+            'primary-dark': '#059669',
+            'secondary': '#3B82F6', // Blue
+            'accent': '#8B5CF6', // Violet
+            'light-bg': '#F9FAFB',
+            'dark-text': '#111827',
+            'light-text': '#6B7280'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      scroll-behavior: smooth;
+    }
+    .hero-bg {
+      background: linear-gradient(120deg, #ecfeff, #dcfce7);
+    }
+    .service-card {
+      transition: all 0.3s ease;
+      border: 1px solid #e5e7eb;
+    }
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+      border-color: #10B981;
+    }
+    .doctor-card {
+      transition: all 0.3s ease;
+    }
+    .doctor-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+    .testimonial-card {
+      transition: all 0.3s ease;
+    }
+    .testimonial-card:hover {
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .slide-in {
+      opacity: 0;
+      transform: translateX(30px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .slide-in.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .slide-in.delay-1 {
+      transition-delay: 0.1s;
+    }
+    .slide-in.delay-2 {
+      transition-delay: 0.2s;
+    }
+    .slide-in.delay-3 {
+      transition-delay: 0.3s;
+    }
+    .slide-in.delay-4 {
+      transition-delay: 0.4s;
+    }
+    .slide-in.delay-5 {
+      transition-delay: 0.5s;
+    }
+  </style>
+</head>
+<body class="bg-light-bg text-dark-text font-sans">
+  <!-- Language Data -->
+  <script id="language-data" type="application/json">
+    {
+      "en": {
+        "nav_home": "Home",
+        "nav_about": "About",
+        "nav_services": "Services",
+        "nav_doctors": "Doctors",
+        "nav_schedule": "Schedule",
+        "nav_location": "Location",
+        "nav_contact": "Contact",
+        "nav_appointment": "Book Appointment",
+        "hero_title": "Feel cared for. Your health matters.",
+        "hero_subtitle": "Experience compassionate healthcare with our team of dedicated professionals.",
+        "hero_button": "Book an Appointment",
+        "services_title": "Our Medical Services",
+        "services_subtitle": "Comprehensive care tailored to your needs",
+        "services_cardiology": "Cardiology",
+        "services_dermatology": "Dermatology",
+        "services_pediatrics": "Pediatrics",
+        "services_neurology": "Neurology",
+        "services_orthopedics": "Orthopedics",
+        "services_gynecology": "Gynecology",
+        "doctors_title": "Meet Our Doctors",
+        "doctors_subtitle": "Highly qualified professionals dedicated to your wellbeing",
+        "schedule_title": "Weekly Schedule",
+        "schedule_subtitle": "Our clinic hours",
+        "monday": "Monday",
+        "tuesday": "Tuesday",
+        "wednesday": "Wednesday",
+        "thursday": "Thursday",
+        "friday": "Friday",
+        "saturday": "Saturday",
+        "sunday": "Sunday",
+        "closed": "Closed",
+        "location_title": "Our Location",
+        "location_subtitle": "Find us at our clinic",
+        "testimonials_title": "Patient Testimonials",
+        "testimonials_subtitle": "Hear from those we've had the privilege to serve",
+        "contact_title": "Get In Touch",
+        "contact_subtitle": "We're here to help and answer any questions",
+        "contact_email": "Email",
+        "contact_phone": "Phone",
+        "footer_copyright": "© 2023 MediCare Clinic. All rights reserved.",
+        "service_cardiology_desc": "Comprehensive heart care including diagnostics and treatment.",
+        "service_dermatology_desc": "Skin health solutions from acne to anti-aging treatments.",
+        "service_pediatrics_desc": "Specialized care for infants, children, and adolescents.",
+        "service_neurology_desc": "Diagnosis and treatment of disorders of the nervous system.",
+        "service_orthopedics_desc": "Musculoskeletal care including joint replacements and sports injuries.",
+        "service_gynecology_desc": "Women's health services including routine exams and treatments.",
+        "doctor_john_bio": "Board-certified cardiologist with 15+ years of experience.",
+        "doctor_emma_bio": "Pediatric specialist focused on child development and wellness.",
+        "doctor_michael_bio": "Dermatologist offering both medical and cosmetic skin treatments.",
+        "testimonial_1": "The care I received was exceptional. The doctors took time to listen and explain everything clearly.",
+        "testimonial_2": "I felt truly cared for during my visit. The staff is friendly and professional.",
+        "testimonial_3": "Highly recommend this clinic. The facilities are modern and the service is top-notch."
+      },
+      "ro": {
+        "nav_home": "Acasă",
+        "nav_about": "Despre",
+        "nav_services": "Servicii",
+        "nav_doctors": "Doctori",
+        "nav_schedule": "Program",
+        "nav_location": "Locație",
+        "nav_contact": "Contact",
+        "nav_appointment": "Programează-te",
+        "hero_title": "Simți că ești îngrijit. Sănătatea ta contează.",
+        "hero_subtitle": "Experimentează îngrijire medicală empatică cu echipa noastră de profesioniști dedicați.",
+        "hero_button": "Programează o Consultație",
+        "services_title": "Serviciile Noastre Medicale",
+        "services_subtitle": "Îngrijire comprehensivă adaptată nevoilor tale",
+        "services_cardiology": "Cardiologie",
+        "services_dermatology": "Dermatologie",
+        "services_pediatrics": "Pediatrie",
+        "services_neurology": "Neurologie",
+        "services_orthopedics": "Ortopedie",
+        "services_gynecology": "Ginecologie",
+        "doctors_title": "Întâlnește Doctorii Noștri",
+        "doctors_subtitle": "Profesioniști foarte calificați dedicați bunăstării tale",
+        "schedule_title": "Program Săptămânal",
+        "schedule_subtitle": "Orele clinicii noastre",
+        "monday": "Luni",
+        "tuesday": "Marți",
+        "wednesday": "Miercuri",
+        "thursday": "Joi",
+        "friday": "Vineri",
+        "saturday": "Sâmbătă",
+        "sunday": "Duminică",
+        "closed": "Închis",
+        "location_title": "Locația Noastră",
+        "location_subtitle": "Găsește-ne la clinica noastră",
+        "testimonials_title": "Mărturii ale Pacienților",
+        "testimonials_subtitle": "Ascultă de la cei pe care am avut privilegiul să-i servim",
+        "contact_title": "Intră în Legătură",
+        "contact_subtitle": "Suntem aici pentru a ajuta și a răspunde la orice întrebări",
+        "contact_email": "Email",
+        "contact_phone": "Telefon",
+        "footer_copyright": "© 2023 Clinica MediCare. Toate drepturile rezervate.",
+        "service_cardiology_desc": "Îngrijire cardiacă comprehensivă incluzând diagnostic și tratament.",
+        "service_dermatology_desc": "Soluții pentru sănătatea pielii de la acnee la tratamente anti-îmbătrânire.",
+        "service_pediatrics_desc": "Îngrijire specializată pentru sugari, copii și adolescenți.",
+        "service_neurology_desc": "Diagnostic și tratament al tulburărilor sistemului nervos.",
+        "service_orthopedics_desc": "Îngrijire musculo-scheletală incluzând înlocuiri de articulații și accidentări sportive.",
+        "service_gynecology_desc": "Servicii de sănătate pentru femei incluzând examinări de rutină și tratamente.",
+        "doctor_john_bio": "Cardiolog certificat cu peste 15 ani de experiență.",
+        "doctor_emma_bio": "Specialist pediatric focalizat pe dezvoltarea copiilor și bunăstare.",
+        "doctor_michael_bio": "Dermatolog care oferă atât tratamente medicale cât și cosmetice pentru piele.",
+        "testimonial_1": "Îngrijirea pe care am primit-o a fost excepțională. Doctorii au petrecut timp să asculte și să explice totul clar.",
+        "testimonial_2": "M-am simțit cu adevărat îngrijit în timpul vizitei mele. Personalul este prietenos și profesionist.",
+        "testimonial_3": "Recomand cu căldură această clinică. Facilitățile sunt moderne și serviciul este de primă clasă."
+      }
+    }
+  </script>
+
+  <!-- Navbar -->
+  <nav class="fixed w-full z-50 bg-white shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <div class="flex items-center">
+          <div class="flex-shrink-0 flex items-center">
+            <span class="text-2xl font-bold text-primary">Medi<span class="text-accent">Care</span></span>
+          </div>
+        </div>
+        <div class="hidden md:block">
+          <div class="ml-10 flex items-baseline space-x-6">
+            <a href="#home" class="nav-link text-dark-text hover:text-primary font-medium transition duration-300" data-key="nav_home"></a>
+            <a href="#about" class="nav-link text-dark-text hover:text-primary font-medium transition duration-300" data-key="nav_about"></a>
+            <a href="#services" class="nav-link text-dark-text hover:text-primary font-medium transition duration-300" data-key="nav_services"></a>
+            <a href="#doctors" class="nav-link text-dark-text hover:text-primary font-medium transition duration-300" data-key="nav_doctors"></a>
+            <a href="#schedule" class="nav-link text-dark-text hover:text-primary font-medium transition duration-300" data-key="nav_schedule"></a>
+            <a href="#location" class="nav-link text-dark-text hover:text-primary font-medium transition duration-300" data-key="nav_location"></a>
+            <a href="#contact" class="nav-link text-dark-text hover:text-primary font-medium transition duration-300" data-key="nav_contact"></a>
+          </div>
+        </div>
+        <div class="flex items-center space-x-4">
+          <div class="relative group">
+            <button id="language-btn" class="flex items-center text-dark-text hover:text-primary font-medium">
+              <span id="current-lang">EN</span>
+              <i class="fas fa-chevron-down ml-1 text-xs"></i>
+            </button>
+            <div id="language-dropdown" class="absolute right-0 mt-2 w-32 bg-white rounded-md shadow-lg py-1 hidden z-50">
+              <a href="#" class="block px-4 py-2 text-sm text-dark-text hover:bg-light-bg" data-lang="en">English</a>
+              <a href="#" class="block px-4 py-2 text-sm text-dark-text hover:bg-light-bg" data-lang="ro">Română</a>
+            </div>
+          </div>
+          <a href="#contact" class="hidden md:block bg-primary hover:bg-primary-dark text-white font-semibold py-2 px-6 rounded-full transition duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-0.5" data-key="nav_appointment"></a>
+          <button class="md:hidden text-dark-text">
+            <i class="fas fa-bars text-2xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero-bg pt-32 pb-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row items-center gap-16">
+        <div class="lg:w-1/2 fade-in">
+          <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight" data-key="hero_title"></h1>
+          <p class="text-xl text-light-text mb-10 max-w-2xl" data-key="hero_subtitle"></p>
+          <a href="#contact" class="bg-primary hover:bg-primary-dark text-white font-bold py-4 px-8 rounded-full text-lg shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition duration-300" data-key="hero_button"></a>
+        </div>
+        <div class="lg:w-1/2 slide-in">
+          <div class="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
+            <div class="aspect-w-16 aspect-h-9 bg-gray-200 rounded-xl overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=600&q=80" alt="Medical Care" class="object-cover w-full h-full">
+            </div>
+            <div class="mt-6 grid grid-cols-3 gap-4 text-center">
+              <div class="p-4 bg-light-bg rounded-lg">
+                <div class="text-2xl font-bold text-primary">24/7</div>
+                <div class="text-sm text-light-text">Emergency</div>
+              </div>
+              <div class="p-4 bg-light-bg rounded-lg">
+                <div class="text-2xl font-bold text-primary">50+</div>
+                <div class="text-sm text-light-text">Experts</div>
+              </div>
+              <div class="p-4 bg-light-bg rounded-lg">
+                <div class="text-2xl font-bold text-primary">98%</div>
+                <div class="text-sm text-light-text">Satisfaction</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 fade-in">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4" data-key="services_title"></h2>
+        <p class="text-xl text-light-text max-w-2xl mx-auto" data-key="services_subtitle"></p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="service-card bg-white rounded-2xl p-8 h-full">
+          <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+            <i class="fas fa-heartbeat text-2xl text-primary"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-4" data-key="services_cardiology"></h3>
+          <p class="text-light-text mb-6" data-key="service_cardiology_desc"></p>
+          <a href="#contact" class="text-primary font-semibold hover:underline flex items-center">
+            Learn More
+            <i class="fas fa-arrow-right ml-2 text-sm"></i>
+          </a>
+        </div>
+        <div class="service-card bg-white rounded-2xl p-8 h-full">
+          <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+            <i class="fas fa-allergies text-2xl text-primary"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-4" data-key="services_dermatology"></h3>
+          <p class="text-light-text mb-6" data-key="service_dermatology_desc"></p>
+          <a href="#contact" class="text-primary font-semibold hover:underline flex items-center">
+            Learn More
+            <i class="fas fa-arrow-right ml-2 text-sm"></i>
+          </a>
+        </div>
+        <div class="service-card bg-white rounded-2xl p-8 h-full">
+          <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+            <i class="fas fa-child text-2xl text-primary"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-4" data-key="services_pediatrics"></h3>
+          <p class="text-light-text mb-6" data-key="service_pediatrics_desc"></p>
+          <a href="#contact" class="text-primary font-semibold hover:underline flex items-center">
+            Learn More
+            <i class="fas fa-arrow-right ml-2 text-sm"></i>
+          </a>
+        </div>
+        <div class="service-card bg-white rounded-2xl p-8 h-full">
+          <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+            <i class="fas fa-brain text-2xl text-primary"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-4" data-key="services_neurology"></h3>
+          <p class="text-light-text mb-6" data-key="service_neurology_desc"></p>
+          <a href="#contact" class="text-primary font-semibold hover:underline flex items-center">
+            Learn More
+            <i class="fas fa-arrow-right ml-2 text-sm"></i>
+          </a>
+        </div>
+        <div class="service-card bg-white rounded-2xl p-8 h-full">
+          <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+            <i class="fas fa-wheelchair text-2xl text-primary"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-4" data-key="services_orthopedics"></h3>
+          <p class="text-light-text mb-6" data-key="service_orthopedics_desc"></p>
+          <a href="#contact" class="text-primary font-semibold hover:underline flex items-center">
+            Learn More
+            <i class="fas fa-arrow-right ml-2 text-sm"></i>
+          </a>
+        </div>
+        <div class="service-card bg-white rounded-2xl p-8 h-full">
+          <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+            <i class="fas fa-venus text-2xl text-primary"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-4" data-key="services_gynecology"></h3>
+          <p class="text-light-text mb-6" data-key="service_gynecology_desc"></p>
+          <a href="#contact" class="text-primary font-semibold hover:underline flex items-center">
+            Learn More
+            <i class="fas fa-arrow-right ml-2 text-sm"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Doctors Section -->
+  <section id="doctors" class="py-20 bg-light-bg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 fade-in">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4" data-key="doctors_title"></h2>
+        <p class="text-xl text-light-text max-w-2xl mx-auto" data-key="doctors_subtitle"></p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="doctor-card bg-white rounded-2xl overflow-hidden shadow-md">
+          <div class="h-64 bg-gray-200 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=600&q=80" alt="Dr. John Smith" class="w-full h-full object-cover">
+          </div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold mb-2">Dr. John Smith</h3>
+            <p class="text-primary font-semibold mb-4">Cardiologist</p>
+            <p class="text-light-text mb-6" data-key="doctor_john_bio"></p>
+            <div class="flex space-x-4">
+              <a href="#" class="text-primary hover:text-primary-dark">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+              <a href="#" class="text-primary hover:text-primary-dark">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="#" class="text-primary hover:text-primary-dark">
+                <i class="fas fa-envelope"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="doctor-card bg-white rounded-2xl overflow-hidden shadow-md">
+          <div class="h-64 bg-gray-200 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=600&q=80" alt="Dr. Emma Wilson" class="w-full h-full object-cover">
+          </div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold mb-2">Dr. Emma Wilson</h3>
+            <p class="text-primary font-semibold mb-4">Pediatrician</p>
+            <p class="text-light-text mb-6" data-key="doctor_emma_bio"></p>
+            <div class="flex space-x-4">
+              <a href="#" class="text-primary hover:text-primary-dark">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+              <a href="#" class="text-primary hover:text-primary-dark">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="#" class="text-primary hover:text-primary-dark">
+                <i class="fas fa-envelope"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="doctor-card bg-white rounded-2xl overflow-hidden shadow-md">
+          <div class="h-64 bg-gray-200 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=600&q=80" alt="Dr. Michael Brown" class="w-full h-full object-cover">
+          </div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold mb-2">Dr. Michael Brown</h3>
+            <p class="text-primary font-semibold mb-4">Dermatologist</p>
+            <p class="text-light-text mb-6" data-key="doctor_michael_bio"></p>
+            <div class="flex space-x-4">
+              <a href="#" class="text-primary hover:text-primary-dark">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+              <a href="#" class="text-primary hover:text-primary-dark">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="#" class="text-primary hover:text-primary-dark">
+                <i class="fas fa-envelope"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Schedule Section -->
+  <section id="schedule" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 fade-in">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4" data-key="schedule_title"></h2>
+        <p class="text-xl text-light-text max-w-2xl mx-auto" data-key="schedule_subtitle"></p>
+      </div>
+      <div class="max-w-3xl mx-auto bg-light-bg rounded-2xl shadow-md overflow-hidden">
+        <div class="p-1 bg-gradient-to-r from-primary to-accent"></div>
+        <div class="p-8">
+          <div class="space-y-6">
+            <div class="flex justify-between items-center pb-4 border-b border-gray-200">
+              <span class="font-semibold" data-key="monday"></span>
+              <span class="text-light-text">9:00 AM - 7:00 PM</span>
+            </div>
+            <div class="flex justify-between items-center pb-4 border-b border-gray-200">
+              <span class="font-semibold" data-key="tuesday"></span>
+              <span class="text-light-text">9:00 AM - 7:00 PM</span>
+            </div>
+            <div class="flex justify-between items-center pb-4 border-b border-gray-200">
+              <span class="font-semibold" data-key="wednesday"></span>
+              <span class="text-light-text">9:00 AM - 7:00 PM</span>
+            </div>
+            <div class="flex justify-between items-center pb-4 border-b border-gray-200">
+              <span class="font-semibold" data-key="thursday"></span>
+              <span class="text-light-text">9:00 AM - 7:00 PM</span>
+            </div>
+            <div class="flex justify-between items-center pb-4 border-b border-gray-200">
+              <span class="font-semibold" data-key="friday"></span>
+              <span class="text-light-text">9:00 AM - 7:00 PM</span>
+            </div>
+            <div class="flex justify-between items-center pb-4 border-b border-gray-200">
+              <span class="font-semibold" data-key="saturday"></span>
+              <span class="text-light-text">10:00 AM - 4:00 PM</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="font-semibold" data-key="sunday"></span>
+              <span class="text-light-text" data-key="closed"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location Section -->
+  <section id="location" class="py-20 bg-light-bg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 fade-in">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4" data-key="location_title"></h2>
+        <p class="text-xl text-light-text max-w-2xl mx-auto" data-key="location_subtitle"></p>
+      </div>
+      <div class="bg-white rounded-2xl shadow-md overflow-hidden">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.1841334448937!2d-73.98757492452354!3d40.75802887138831!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25855c6480299%3A0x55194ec5a1ae072e!2sTimes%20Square!5e0!3m2!1sen!2sus!4v1690000000000!5m2!1sen!2sus" 
+          width="100%" 
+          height="500" 
+          style="border:0;" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 fade-in">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4" data-key="testimonials_title"></h2>
+        <p class="text-xl text-light-text max-w-2xl mx-auto" data-key="testimonials_subtitle"></p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="testimonial-card bg-light-bg rounded-2xl p-8">
+          <div class="flex items-center mb-4">
+            <div class="text-yellow-400 text-lg mr-2">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+          </div>
+          <p class="text-light-text italic mb-6" data-key="testimonial_1"></p>
+          <div class="flex items-center">
+            <img class="w-12 h-12 rounded-full mr-4" src="https://i.pravatar.cc/150?img=1" alt="Patient">
+            <div>
+              <h4 class="font-bold">Sarah Johnson</h4>
+              <p class="text-sm text-light-text">Cardiology Patient</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card bg-light-bg rounded-2xl p-8">
+          <div class="flex items-center mb-4">
+            <div class="text-yellow-400 text-lg mr-2">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+          </div>
+          <p class="text-light-text italic mb-6" data-key="testimonial_2"></p>
+          <div class="flex items-center">
+            <img class="w-12 h-12 rounded-full mr-4" src="https://i.pravatar.cc/150?img=2" alt="Patient">
+            <div>
+              <h4 class="font-bold">Robert Chen</h4>
+              <p class="text-sm text-light-text">Pediatrics Parent</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card bg-light-bg rounded-2xl p-8">
+          <div class="flex items-center mb-4">
+            <div class="text-yellow-400 text-lg mr-2">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+          </div>
+          <p class="text-light-text italic mb-6" data-key="testimonial_3"></p>
+          <div class="flex items-center">
+            <img class="w-12 h-12 rounded-full mr-4" src="https://i.pravatar.cc/150?img=3" alt="Patient">
+            <div>
+              <h4 class="font-bold">Maria Garcia</h4>
+              <p class="text-sm text-light-text">Dermatology Patient</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-20 bg-light-bg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 fade-in">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4" data-key="contact_title"></h2>
+        <p class="text-xl text-light-text max-w-2xl mx-auto" data-key="contact_subtitle"></p>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div class="slide-in">
+          <div class="bg-white rounded-2xl shadow-md p-8 h-full">
+            <h3 class="text-2xl font-bold mb-6">Contact Information</h3>
+            <div class="space-y-6">
+              <div class="flex items-start">
+                <div class="bg-primary/10 p-3 rounded-lg mr-4">
+                  <i class="fas fa-map-marker-alt text-primary text-xl"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-lg mb-1">Clinic Address</h4>
+                  <p class="text-light-text">123 Medical Plaza, Suite 500<br>New York, NY 10001</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div class="bg-primary/10 p-3 rounded-lg mr-4">
+                  <i class="fas fa-phone text-primary text-xl"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-lg mb-1" data-key="contact_phone"></h4>
+                  <p class="text-light-text">+1 (555) 123-4567</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div class="bg-primary/10 p-3 rounded-lg mr-4">
+                  <i class="fas fa-envelope text-primary text-xl"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-lg mb-1" data-key="contact_email"></h4>
+                  <p class="text-light-text">info@medicare.com</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div class="bg-primary/10 p-3 rounded-lg mr-4">
+                  <i class="fas fa-clock text-primary text-xl"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-lg mb-1">Working Hours</h4>
+                  <p class="text-light-text">Monday - Friday: 9:00 AM - 7:00 PM<br>Saturday: 10:00 AM - 4:00 PM<br>Sunday: Closed</p>
+                </div>
+              </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-gray-200">
+              <h4 class="font-bold text-lg mb-4">Connect With Us</h4>
+              <div class="flex space-x-4">
+                <a href="https://wa.me/15551234567" target="_blank" class="bg-green-500 text-white p-3 rounded-full hover:bg-green-600 transition duration-300">
+                  <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="https://www.facebook.com/sterlinglegal" target="_blank" class="bg-blue-600 text-white p-3 rounded-full hover:bg-blue-700 transition duration-300">
+                  <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://www.instagram.com/sterlinglegal" target="_blank" class="bg-gradient-to-r from-purple-500 to-pink-500 text-white p-3 rounded-full hover:opacity-90 transition duration-300">
+                  <i class="fab fa-instagram"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark-text text-white pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+        <div class="col-span-1 md:col-span-2">
+          <div class="flex items-center mb-4">
+            <span class="text-2xl font-bold text-white">Medi<span class="text-primary">Care</span></span>
+          </div>
+          <p class="text-gray-400 mb-6 max-w-md">
+            Providing exceptional medical care with compassion and expertise since 2005.
+          </p>
+          <div class="flex space-x-4">
+            <a href="https://www.facebook.com/sterlinglegal" target="_blank" class="text-gray-400 hover:text-white transition duration-300">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://www.instagram.com/sterlinglegal" target="_blank" class="text-gray-400 hover:text-white transition duration-300">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://wa.me/15551234567" target="_blank" class="text-gray-400 hover:text-white transition duration-300">
+              <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="https://www.linkedin.com/company/sterlinglegal" target="_blank" class="text-gray-400 hover:text-white transition duration-300">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+          <ul class="space-y-2">
+            <li><a href="#home" class="text-gray-400 hover:text-white transition duration-300">Home</a></li>
+            <li><a href="#about" class="text-gray-400 hover:text-white transition duration-300">About Us</a></li>
+            <li><a href="#services" class="text-gray-400 hover:text-white transition duration-300">Services</a></li>
+            <li><a href="#doctors" class="text-gray-400 hover:text-white transition duration-300">Doctors</a></li>
+            <li><a href="#contact" class="text-gray-400 hover:text-white transition duration-300">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+          <ul class="space-y-2 text-gray-400">
+            <li class="flex items-start">
+              <i class="fas fa-map-marker-alt mt-1 mr-2 text-sm"></i>
+              <span>123 Medical Plaza, Suite 500<br>New York, NY 10001</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-phone mr-2"></i>
+              <span>+1 (555) 123-4567</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-envelope mr-2"></i>
+              <span>info@medicare.com</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 pt-8 mt-8">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+          <p class="text-gray-500 text-sm" data-key="footer_copyright"></p>
+          <div class="mt-4 md:mt-0">
+            <ul class="flex space-x-6">
+              <li><a href="#" class="text-gray-500 hover:text-gray-400 text-sm">Privacy Policy</a></li>
+              <li><a href="#" class="text-gray-500 hover:text-gray-400 text-sm">Terms of Service</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Language Switching
+    const languageData = JSON.parse(document.getElementById('language-data').textContent);
+    let currentLang = 'en';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.getElementById('current-lang').textContent = lang.toUpperCase();
+      
+      // Update all elements with data-key attribute
+      document.querySelectorAll('[data-key]').forEach(element => {
+        const key = element.getAttribute('data-key');
+        if (languageData[lang][key]) {
+          if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+            element.placeholder = languageData[lang][key];
+          } else {
+            element.textContent = languageData[lang][key];
+          }
+        }
+      });
+    }
+
+    // Set initial language
+    setLanguage('en');
+
+    // Language switcher event listeners
+    document.querySelectorAll('#language-dropdown a').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const lang = e.target.getAttribute('data-lang');
+        setLanguage(lang);
+        document.getElementById('language-dropdown').classList.add('hidden');
+      });
+    });
+
+const languageContainer = document.querySelector('.relative.group'); 
+  const languageDropdown = document.getElementById('language-dropdown');
+  
+  document.getElementById('language-btn').addEventListener('click', (e) => {
+    e.preventDefault(); 
+    languageDropdown.classList.toggle('hidden');
+  });
+  
+
+  document.querySelectorAll('#language-dropdown a').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const selectedLang = e.target.getAttribute('data-lang');
+      const selectedLangText = e.target.textContent;
+      console.log(`Selected language: ${selectedLang} (${selectedLangText})`);
+      document.getElementById('current-lang').textContent = selectedLang.toUpperCase();
+      languageDropdown.classList.add('hidden');
+    });
+  }); 
+    
+
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, {
+      threshold: 0.1
+    });
+
+    // Observe all fade-in and slide-in elements
+    document.querySelectorAll('.fade-in, .slide-in').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
